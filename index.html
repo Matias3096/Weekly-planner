@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Agenda de Estudio — Diseño & Física (18/11/2025 → 06/04/2026)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header>
+      <div>
+        <h1>Agenda de Estudio — Diseño (anual) & Física I (semestral)</h1>
+        <p class="lead">Período: <strong>18/11/2025</strong> → <strong>06/04/2026</strong> — Examen: <strong>06/02/2026</strong></p>
+      </div>
+      <div class="controls">
+        <label for="weekJump">Ir a semana:</label>
+        <select id="weekJump"></select>
+        <button id="prevWeek">◀</button>
+        <button id="nextWeek">▶</button>
+        <button class="primary" id="printBtn">Imprimir / Guardar PDF</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="boardWrap"></div>
+      <div class="legend">
+        <div class="item"><span class="dot" style="background:var(--accent)"></span> Diseño — lectura / prácticas (1–1.5h)</div>
+        <div class="item"><span class="dot" style="background:var(--ok)"></span> Física — teoría / ejercicios (1–2h)</div>
+        <div class="item"><span class="dot" style="background:var(--danger)"></span> Simulacros / Evaluación</div>
+      </div>
+      <div class="footer">Sugerencia: usa el botón <strong>Imprimir</strong> para exportar a PDF. Edítalo si querés modificar horas o tareas.</div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
