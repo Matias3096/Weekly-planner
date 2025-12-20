@@ -51,3 +51,14 @@ button.primary{background:linear-gradient(90deg,var(--accent),#3b82f6);border:no
 .color-btn:hover{opacity:1}
 .hidden{display:none}
 
+.add-task {
+  margin: 6px 0;
+  width: 100%;
+  background: transparent;
+  border: 1px dashed #666;
+  color: #aaa;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+
