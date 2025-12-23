@@ -61,4 +61,36 @@ button.primary{background:linear-gradient(90deg,var(--accent),#3b82f6);border:no
   cursor: pointer;
 }
 
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #111;
+  padding: 1rem;
+  border-radius: 8px;
+  width: 320px;
+}
+
+.modal-content label {
+  display: block;
+  margin-bottom: .75rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: .5rem;
+}
+
+
 

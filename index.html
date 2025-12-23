@@ -33,6 +33,38 @@
     </main>
   </div>
 
+  <!-- ===============================
+     MODAL CREAR TAREA
+================================ -->
+<div id="taskModal" class="modal hidden">
+  <div class="modal-content">
+    <h3>Nueva tarea</h3>
+
+    <label>
+      Título
+      <input id="taskTitle" type="text" />
+    </label>
+
+    <label>
+      Materia
+      <select id="taskSubject"></select>
+    </label>
+
+    <div id="newSubjectWrap" class="hidden">
+      <label>
+        Nueva materia
+        <input id="newSubjectInput" type="text" />
+      </label>
+    </div>
+
+    <div class="actions">
+      <button id="cancelTask">Cancelar</button>
+      <button id="saveTask" class="primary">Guardar</button>
+    </div>
+  </div>
+</div>
+
   <script type="module" src="js/main.js"> </script>
+  
 </body>
 </html>

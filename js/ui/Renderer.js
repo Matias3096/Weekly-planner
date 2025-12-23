@@ -2,7 +2,7 @@ import { TimeRulesService } from '../core/TimeRulesService.js';
 import { StorageRepository } from '../core/StorageRepository.js';
 import { DateService } from '../core/DateService.js';
 import { LazyPlanner } from '../core/PlannerStrategy.js';
-import { SubjectsRepository } from '../core/SubjectsRepository.js';
+import { TaskModal } from './TaskModal.js'; // 🟢 NUEVO
 
 const planner = new LazyPlanner();
 
@@ -32,37 +32,11 @@ export const Renderer = {
       addBtn.className = 'add-task';
       addBtn.textContent = '+ Agregar tarea';
 
+      // 🟢 NUEVO 22/12: delegamos al TaskModal
       addBtn.onclick = () => {
-        /* ---- título ---- */
-        const title = prompt('Título de la tarea');
-        if (!title || !title.trim()) return;
-
-        /* ---- materia / categoría ---- */
-        const subjects = SubjectsRepository.load();
-        const subjectList = subjects.map(s => s.name).join(', ');
-
-        const rawSubject = prompt(
-          `Materia / categoría (${subjectList || 'libre'})`,
-          'Personal'
-        );
-
-        const subject =
-          typeof rawSubject === 'string' && rawSubject.trim()
-            ? rawSubject.trim()
-            : 'Personal';
-
-        /* ---- persistir materia si no existe ---- */
-        SubjectsRepository.addIfNotExists(subject);
-
-        /* ---- guardar tarea ---- */
-        StorageRepository.addManualTask(day.key, {
-          id: `manual-${Date.now()}`,
-          subject,
-          title: title.trim(),
-          duration: '—'
+        TaskModal.open(day.key, () => {
+          this.renderWeek(container, week);
         });
-
-        this.renderWeek(container, week);
       };
 
       article.appendChild(addBtn);
